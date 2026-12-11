@@ -1,0 +1,15 @@
+# SSSOM mapping set for cross-species cancer equivalences
+# project: cancer-genes-lifewide
+# description: Cross-species cancer subtype equivalence mappings grounded in shared driver genes, pathway activation, and mutational signatures
+# license: https://creativecommons.org/licenses/by/4.0/
+# mapping_set_id: https://github.com/diatomsRcool/cancer-genes-lifewide/mappings/cross_species_cancer_equivalences.sssom.tsv
+# mapping_set_version: 0.1.0
+# curie_map:
+#   MONDO: "http://purl.obolibrary.org/obo/MONDO_"
+#   NCBITaxon: "http://purl.obolibrary.org/obo/NCBITaxon_"
+#   skos: "http://www.w3.org/2004/02/skos/core#"
+#   ECO: "http://purl.obolibrary.org/obo/ECO_"
+#   LOCAL: "http://purl.obolibrary.org/obo/LOCAL_"
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	mapping_date	author_id	similarity_score	gene_jaccard	pathway_jaccard	signature_cosine	feature_basis	species_a_taxon	species_b_taxon	comment	publications
+MONDO:0002631	conventional osteosarcoma	skos:exactMatch	MONDO:0002631	conventional osteosarcoma	ECO:0007650	2026-12-11		0.82	0.78	0.85	0.76	driver_genes|pathways|signatures	NCBITaxon:9606	NCBITaxon:9615	Canine osteosarcoma shares TP53/RB1 loss, CDK4/MDM2 amplification, PI3K/AKT activation and SBS8 signature with human conventional osteosarcoma. Well-established comparative model.	PMID:21372823|PMID:28752629|PMID:12668648
+MONDO:0850419	diffuse large B-cell lymphoma germinal center B-cell type	skos:closeMatch	MONDO:0850419	diffuse large B-cell lymphoma germinal center B-cell type	ECO:0007650	2026-12-11		0.61	0.55	0.68		driver_genes|pathways	NCBITaxon:9606	NCBITaxon:9615	Canine DLBCL subsets with GCB-like gene expression share BCL2/MYC dysregulation and NF-kB pathway. Mutational signature data not yet available for canine.	PMID:23981294|PMID:16352632

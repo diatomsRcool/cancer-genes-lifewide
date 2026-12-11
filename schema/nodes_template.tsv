@@ -1,0 +1,29 @@
+id	category	name	in_taxon	in_taxon_label	description	xrefs	synonym
+MONDO:0009807	biolink:Disease	osteosarcoma		neoplasm of bone-forming cells arising from the periosteum or medullary cavity	NCIT:C9145|DOID:3347	bone sarcoma|bone cancer (narrow)
+MONDO:0002631	biolink:Disease	conventional osteosarcoma		the most common form of osteosarcoma, arising within the medullary cavity of bone with high-grade histology	NCIT:C4027	central osteosarcoma|high-grade central osteosarcoma
+MONDO:0018905	biolink:Disease	diffuse large B-cell lymphoma		an aggressive B-cell non-Hodgkin lymphoma of large transformed lymphocytes	NCIT:C9420|DOID:0050745	DLBCL
+MONDO:0850419	biolink:Disease	diffuse large B-cell lymphoma germinal center B-cell type		DLBCL subtype defined by gene expression profiling, with activation of germinal center B-cell gene signature	NCIT:C80303	GCB-DLBCL|GCB subtype DLBCL
+MONDO:0019479	biolink:Disease	histiocytic sarcoma		a rare malignant neoplasm of histiocytes exhibiting morphological and immunophenotypic features of mature tissue histiocytes	NCIT:C7357	histiocytic malignancy
+LOCAL:vet_cancer_001	biolink:Disease	hemangiosarcoma		a malignant endothelial cell tumor arising from blood vessel endothelium, as used in veterinary medicine	NCIT:C3088	HSA|vascular sarcoma
+LOCAL:vet_cancer_002	biolink:Disease	canine transmissible venereal tumor		a contagious allograft tumor of dogs transmitted by physical contact, arising from an ancient canine somatic lineage	|	CTVT|TVT
+LOCAL:vet_cancer_003	biolink:Disease	devil facial tumor disease 1		a clonally transmissible peripheral nerve sheath tumor of Tasmanian devils, spread by biting	|	DFTD|DFTD1
+LOCAL:vet_cancer_006	biolink:Disease	canine mast cell tumor grade III		a poorly differentiated canine mast cell tumor with high mitotic activity and high metastatic potential, frequently harboring KIT exon 11 mutations	|	canine MCT grade III|high-grade canine MCT
+HGNC:11998	biolink:Gene	TP53	NCBITaxon:9606	Homo sapiens	tumor protein p53; master regulator of cell cycle and apoptosis in response to DNA damage	OMIM:191170|ENSEMBL:ENSG00000141510	p53|TRP53
+MGI:98834	biolink:Gene	Tp53	NCBITaxon:10090	Mus musculus	transformation related protein 53	MGI:98834|ENSEMBL:ENSMUSG00000059552	p53
+ZFIN:ZDB-GENE-040825-1	biolink:Gene	tp53	NCBITaxon:7955	Danio rerio	tumor protein p53	ZFIN:ZDB-GENE-040825-1	zp53
+HGNC:6342	biolink:Gene	KIT	NCBITaxon:9606	Homo sapiens	KIT proto-oncogene receptor tyrosine kinase	OMIM:164920|ENSEMBL:ENSG00000157404	CD117|SCFR
+HGNC:1101	biolink:Gene	BRCA2	NCBITaxon:9606	Homo sapiens	BRCA2 DNA repair associated	OMIM:600185|ENSEMBL:ENSG00000139618
+REACT:R-HSA-5633007	biolink:Pathway	Regulation by TP53		Reactome pathway for TP53-mediated transcriptional regulation of cell cycle, apoptosis, and DNA repair	KEGG:hsa04115	TP53 pathway|p53 signaling
+REACT:R-HSA-9006931	biolink:Pathway	Signaling by PI3K/AKT		Reactome pathway for PI3K/AKT/mTOR pro-survival signaling	|	PI3K-AKT pathway|AKT signaling
+REACT:R-HSA-5673001	biolink:Pathway	MAPK family signaling cascades		Reactome pathway covering ERK, JNK, p38, and other MAPK signaling cascades	|	MAPK/ERK pathway
+REACT:R-HSA-1433557	biolink:Pathway	Signaling by SCF-KIT		Reactome pathway for KIT receptor tyrosine kinase signaling via SCF ligand	|	KIT signaling|SCF-KIT
+NCBITaxon:9606	biolink:OrganismTaxon	Homo sapiens		modern humans	|	human
+NCBITaxon:9615	biolink:OrganismTaxon	Canis lupus familiaris		domestic dog	|	dog
+NCBITaxon:9685	biolink:OrganismTaxon	Felis catus		domestic cat	|	cat
+NCBITaxon:9031	biolink:OrganismTaxon	Gallus gallus		chicken	|
+NCBITaxon:9305	biolink:OrganismTaxon	Sarcophilus harrisii		Tasmanian devil	|
+NCBITaxon:7955	biolink:OrganismTaxon	Danio rerio		zebrafish	|
+UBERON:0002106	biolink:GrossAnatomicalStructure	spleen		lymphoid organ important in blood filtration and immune response	|
+UBERON:0002371	biolink:GrossAnatomicalStructure	bone marrow		soft tissue in bone cavities; site of hematopoiesis	|
+CL:0000071	biolink:Cell	blood vessel endothelial cell		endothelial cell lining blood vessels	|	vascular endothelial cell
+CL:0000097	biolink:Cell	mast cell		granulated cell derived from myeloid precursors; important in allergy and inflammation	|
