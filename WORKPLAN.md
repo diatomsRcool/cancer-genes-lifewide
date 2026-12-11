@@ -14,9 +14,9 @@ These decisions have downstream consequences for schema and curation and should 
 
 1. **Induced vs. spontaneous tumors**: Include data from transgenic/chemically-induced animal models (especially zebrafish, mouse), or restrict to spontaneous tumors only? Spontaneous is cleaner biologically; induced models offer more molecular data.
 2. **Virally-driven cancers**: Include virally-induced cancers (Marek's disease T-cell lymphoma, bovine leukemia virus lymphoma, etc.)? They have distinct molecular features but are biologically relevant comparators to human viral-associated cancers (EBV+ DLBCL, HPV+ SCC).
-3. **Biolink predicate strategy**: Does `biolink:similar_to` suffice for cross-species cancer equivalences, or should a new predicate (`biolink:molecularly_similar_to`) be proposed? Requires early engagement with the Biolink/Monarch team.
+3. **Biolink predicate strategy**: ~~Does `biolink:similar_to` suffice, or should a new predicate be proposed?~~ **RESOLVED (Phase 1c):** Use `biolink:similar_to` for Disease→Disease edges; `biolink:contributes_to` (Gene→Disease direction) for driver gene edges; `biolink:related_to` interim for Disease→Pathway pending Biolink proposal. See `schema/kg_schema_design.md`.
 4. **Evidence floor for subtype-level inclusion**: Suggested minimum: ≥2 independent studies reporting molecular features AND ≥10 total cases. Below this threshold, include at the broader cancer category level and flag for future upgrade.
-5. **Similarity metric**: Define how cross-species equivalence is scored (see Phase 4). Decide whether to use a continuous score, a tiered confidence level, or SSSOM mapping predicates (`skos:exactMatch`, `skos:closeMatch`, `skos:relatedMatch`).
+5. **Similarity metric**: ~~Decide whether to use a continuous score, tiered confidence, or SSSOM predicates.~~ **RESOLVED (Phase 1c):** Use continuous composite score (0–1) on KG edges + SSSOM predicates keyed to tiers: ≥0.70 → `skos:exactMatch`, 0.40–0.69 → `skos:closeMatch`, 0.20–0.39 → `skos:relatedMatch`. See `schema/kg_schema_design.md`.
 
 ---
 
@@ -59,6 +59,13 @@ Establish controlled vocabularies for each comparison axis:
 - File GitHub issues on the Mondo repository for missing veterinary cancer subtypes identified in 1a
 - Engage Mondo editors; this process takes weeks to months
 - Maintain a local interim ID scheme (e.g., `LOCAL:vet_cancer_001`) for terms pending Mondo acceptance
+
+### 1e. Biolink/infores actions (complete before Phase 2)
+These were identified in Phase 1c and must be initiated early as they block downstream KG authoring:
+1. **Register `infores:cancer-genes-lifewide`** — file PR to `biolink/information-resource-registry`; required as `primary_knowledge_source` on all new edges. File first.
+2. **Propose `biolink:DiseaseToPathwayAssociation`** — file GitHub issue on `biolink/biolink-model`; needed to properly type Disease→Pathway edges (currently using `biolink:related_to` as interim). Include this project as a motivating use case.
+3. **Propose `alteration_type` qualifier on `GeneToDiseaseAssociation`** — file after Proposal 2; lower priority, interim workaround is comment columns.
+- Draft text for all three is in `schema/biolink_extension_proposals.md`
 
 ---
 
@@ -212,10 +219,10 @@ Document score, component scores, and evidence PMIDs in each SSSOM mapping row.
 
 | Edge type | Subject | Predicate | Object | Evidence columns |
 |---|---|---|---|---|
-| Disease-gene (driver) | Cancer MONDO ID | `biolink:has_biomarker` or proposed predicate | Gene ID | has_evidence (ECO), publications (PMIDs) |
-| Disease-pathway | Cancer MONDO ID | `biolink:related_to` / `biolink:has_pathway` | REACT ID | has_evidence, publications |
-| Disease-disease (cross-species similarity) | Cancer A | proposed predicate | Cancer B | similarity_score, component_scores, mapping_justification, publications |
-| Gene-gene (ortholog) | Gene A | `biolink:orthologous_to` | Gene B | reuse Monarch existing; add where missing |
+| Gene→Disease (driver) | Gene ID | `biolink:contributes_to` | Cancer MONDO ID | species_context_qualifier, gene_role, alteration_type (SO), evidence_level, publications |
+| Disease→Pathway | Cancer MONDO ID | `biolink:related_to` *(interim; pending `biolink:DiseaseToPathwayAssociation` proposal)* | REACT ID | pathway_activation_evidence, evidence_level, publications |
+| Disease→Disease (cross-species similarity) | Cancer A (human) | `biolink:similar_to` | Cancer B (animal) | similarity_score, gene_jaccard, pathway_jaccard, signature_cosine, feature_basis, similarity_tier, publications |
+| Gene→Gene (ortholog) | Gene A | `biolink:orthologous_to` | Gene B | ortholog_confidence; reuse Monarch existing where possible |
 
 ### 5c. SSSOM file
 - Columns per SSSOM spec: `subject_id`, `subject_label`, `predicate_id`, `object_id`, `object_label`, `mapping_justification`, `similarity_score`, `comment`, `publications`
@@ -237,7 +244,7 @@ Document score, component scores, and evidence PMIDs in each SSSOM mapping row.
 ## Phase 6: Integration and Dissemination (Weeks 22–28)
 
 - **Monarch KG submission**: coordinate with Monarch team on ingestion pipeline; provide KGX files and schema documentation
-- **Biolink Model PR**: if new predicates are needed, submit PR to biolink-model GitHub with justification
+- **Biolink Model PRs**: submit accepted proposals from Phase 1e (DiseaseToPathwayAssociation, alteration_type qualifier) as formal PRs once they have been discussed and approved as issues
 - **Mondo PRs**: submit accepted new terms as PRs to Monarch disease ontology
 - **Curation manual**: document the full curation protocol (data collection, evidence standards, scoring) so the resource can be maintained and extended as new literature emerges
 - **Methods publication**: describe the resource, curation approach, and key findings from the cross-species similarity analysis
